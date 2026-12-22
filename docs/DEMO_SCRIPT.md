@@ -16,11 +16,11 @@ Use this concise script when presenting WARSAIL at a college Computer Science sh
 - Press **Ready for Attack** → confirm **Launch Simulated Attack** (emphasize: *no attack ever runs automatically!*).
 - Watch Kratos's beam hit the Login Gate and watch the **Attack Path & Replay** chain light up red.
 - Scroll briefly to **In-Game Simulated Evidence** and click **Replay Timeline** to step through the deterministic proof.
-- Apply **Replace Starter Gate Passcode** at the Login Gate—point out Kratos's instant comic reaction strip!
+- Open the Login Gate **Field Work Order**. Read its simulated case file, identify the passcode rule, and type the proposed setting. Try an incorrect rule once to show that the work order is rejected, then solve it and point out Kratos's comic reaction.
 - Click **Retest Scenario** and watch the exact same rule chain turn teal and block Kratos.
 
 ## 4. Complete Patchwork & Show Victory (30 sec)
-- Inspect **Market Watchtower**, apply **Reconnect Warning Bell & Logbook**, press **Ready for Attack**, and launch Scenario 2.
+- Inspect **Market Watchtower**, read its case file, identify the alert rule, type the correct proposed state, and verify **Reconnect Warning Bell & Logbook**. Then press **Ready for Attack** and launch Scenario 2.
 - Watch the confetti celebration, badge award, and Kratos's signature exit line:
   *“I hate you guys! You never let me win!”*
 
@@ -28,3 +28,4 @@ Use this concise script when presenting WARSAIL at a college Computer Science sh
 - Open **Villages (1/7)** to show all seven progressively harder villages (*Patchwork → Gatefall → Webhaven → Keyrock → Signalwood → Ironroot → Lastlight*).
 - Open **How It Works** to show the deterministic pipeline (`Village Settings → Scenario Rules → evaluateScenario() → Replay & Outcome`).
 - Optionally mention **Settings → Reset Demo** (with confirmation dialog) so the next judge gets a clean run.
+
