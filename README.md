@@ -1,6 +1,6 @@
 # WARSAIL
 
-**WARSAIL** is a story-driven, 2D village-defense browser game and educational Computer Science project about ethical hacking and defensive cybersecurity.
+**WARSAIL: Stormforge — The Lost Cyber Kingdom** is a story-driven, 2D village-defense browser game and educational Computer Science project about ethical hacking and defensive cybersecurity.
 
 Protect seven fictional villages from **Kratos** (an original dramatic cyber-trickster villain) with help from **Biwi** (your friendly clockwork lantern-bird guide).
 
@@ -16,12 +16,13 @@ Protect seven fictional villages from **Kratos** (an original dramatic cyber-tri
   5. **Signalwood** — Firewalls, default-deny allowlists, and closing unused routes
   6. **Ironroot** — Background services, software updates, central logs, and alerts
   7. **Lastlight** — Multi-step defense-in-depth finale chaining four layers together
-- **Interactive 2D Phaser 3 World:** Chunky, original top-down village maps with all 7 selectable building roles (**Login Gate**, **Firewall Tower**, **Web Shop**, **Permission Workshop**, **Service Factory**, **Update Forge**, and **Watchtower**), animated villagers, purple storm clouds, attack beams, and celebratory confetti.
+- **Stormforge Visual World:** A handcrafted cyber-medieval identity with a forged-metal interface, midnight kingdom palette, original armored storm-warlord Kratos, mechanical owl Biwi, layered Phaser terrain, atmospheric fog, lantern light, and village-specific mountain, coast, forest, and industrial silhouettes.
+- **Interactive 2D Phaser 3 World:** Seven original top-down village maps with all 7 selectable building roles (**Login Gate**, **Firewall Tower**, **Web Shop**, **Permission Workshop**, **Service Factory**, **Update Forge**, and **Watchtower**), animated villagers, storm effects, attack beams, and celebratory confetti.
 - **Signature CS Showcase — Attack Path & Replay Panel:** Visualizes the exact rule chain (e.g., `Account setting → Login Gate → Village Square`), animates every step, displays **in-game simulated evidence**, supports manual **Replay Timeline**, shows which repair changed the result, and teaches a plain-language lesson.
 - **Deterministic Scenario Engine:** Pure TypeScript rule evaluator with zero randomness—identical village states always produce identical outcomes.
 - **Real Repairs vs Cosmetic Upgrades:** Cosmetic decorations cheer up villagers and can be reclaimed, while only real security repairs alter scenario outcomes.
-- **Manual Security Workbench:** Security repairs are not one-tap purchases. Players read a simulated case file, trace the relevant rule, type the proposed setting, and submit a work order. Incorrect reasoning is rejected with guidance; correct work consumes resources and changes the deterministic scenario result.
-- **Lantern Atlas Themes:** Switch between warm **Daylight Atlas** and moody **Moonlit Citadel** themes. The Phaser village lighting follows the selected theme, and the preference is saved locally.
+- **Manual Security Workbench:** Security repairs are not one-tap purchases. Players inspect the setting, choose a configuration, trace the relevant simulated rule, and submit a work order. Incorrect choices are rejected with guidance; correct choices consume resources and change the deterministic scenario result.
+- **Stormforge Themes:** Switch between warm **Stormforge Dawn** and moody **Stormforge Night**. The Phaser village lighting follows the selected theme, and the preference is saved locally.
 - **3-Stage Biwi Hint System:** Broad clue → relevant building/setting → clear exact fix.
 - **Original Character Art & Audio:** Hand-crafted SVG portraits, Phaser procedural graphics, and subtle built-in Web Audio chimes (with mute toggle and reduced-motion option). Zero remote assets or APIs.
 - **Local Persistence:** Saves village progress, unlocks, repairs, badges, settings, and campaign completion strictly in browser `localStorage`, with safe corruption recovery and confirmation-gated **Reset Demo**.
@@ -102,5 +103,4 @@ src/
 
 - [Architecture Explanation](docs/ARCHITECTURE.md)
 - [Live Demo Walkthrough Script](docs/DEMO_SCRIPT.md)
-
 
