@@ -934,6 +934,32 @@ button:focus-visible {
   white-space: nowrap;
 }
 .repair-desc { font-size: 0.8rem; color: var(--ink-muted); margin: 5px 0 9px; }
+.repair-workbench {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--teal);
+  border-radius: 12px;
+  background: var(--surface-inset);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.workbench-heading { margin-bottom: 12px; }
+.workbench-heading strong { display: block; font-size: 0.94rem; margin: 3px 0; }
+.workbench-heading p { margin: 0; color: var(--ink-muted); font-size: 0.77rem; line-height: 1.45; }
+.workbench-step { color: var(--teal-text); font-size: 0.65rem; font-weight: 900; letter-spacing: 0.12em; }
+.workbench-field { display: grid; gap: 5px; margin-top: 11px; }
+.workbench-field > span { color: var(--ink); font-weight: 800; font-size: 0.78rem; }
+.workbench-field small { color: var(--ink-muted); font-size: 0.72rem; line-height: 1.4; }
+.workbench-field select {
+  width: 100%; min-height: 40px; padding: 8px 10px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  background: var(--surface-elevated); color: var(--ink); font: inherit; font-size: 0.8rem;
+}
+.workbench-feedback {
+  margin: 11px 0 0; padding: 9px 10px; border-radius: 8px;
+  background: var(--amber-soft); color: var(--amber-text); font-size: 0.76rem; font-weight: 700;
+}
+.workbench-actions { display: flex; justify-content: space-between; gap: 9px; margin-top: 13px; }
+.workbench-actions .btn { min-height: 38px; }
 .repair-bottom {
   display: flex;
   justify-content: space-between;
@@ -1569,3 +1595,4 @@ button:focus-visible {
   .st-bar-hint { margin-left: 0; }
   .pipeline-chain { flex-wrap: wrap; }
 }
+

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Wrench,
   Sparkles,
@@ -35,6 +35,11 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
   onApplyRepair,
   onRefundCosmetic,
 }) => {
+  const [workbenchId, setWorkbenchId] = useState<string | null>(null);
+  const [draftValues, setDraftValues] = useState<Record<string, string>>({});
+  const [draftRule, setDraftRule] = useState<string>('');
+  const [workbenchMessage, setWorkbenchMessage] = useState<string | null>(null);
+
   if (!building) {
     return (
       <section className="panel inspector-empty" aria-label="Building Inspector">
@@ -56,6 +61,36 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
       s.targetBuildingId === building.id ||
       s.checks.some((c) => c.buildingId === building.id)
   );
+  const ruleChoices = [...new Set(scenarios.flatMap((scenario) => scenario.checks.map((check) => check.ruleLabel)))];
+
+  const beginWorkOrder = (repair: RepairOption) => {
+    setWorkbenchId(repair.id);
+    setDraftValues({});
+    setDraftRule('');
+    setWorkbenchMessage(Object.keys(repair.changes).length ? null : 'This work order has no configurable security rule.');
+  };
+
+  const submitWorkOrder = (repair: RepairOption) => {
+    const entries = Object.entries(repair.changes);
+    const matchingChecks = scenarios
+      .flatMap((scenario) => scenario.checks)
+      .filter((check) => Object.hasOwn(repair.changes, check.settingKey));
+    const settingConfigured = entries.every(([key, value]) => draftValues[key] === String(value));
+    const ruleConfigured = matchingChecks.length === 0 || matchingChecks.some((check) => draftRule === check.ruleLabel);
+
+    if (!entries.length || entries.some(([key]) => !draftValues[key]) || !draftRule) {
+      setWorkbenchMessage('Complete both investigation steps before submitting the work order.');
+      return;
+    }
+    if (!settingConfigured || !ruleConfigured) {
+      setWorkbenchMessage('That configuration does not close this route yet. Recheck the setting and attack path, then revise your work order.');
+      return;
+    }
+
+    setWorkbenchMessage(null);
+    setWorkbenchId(null);
+    onApplyRepair(repair);
+  };
 
   return (
     <section className="panel inspector-panel" aria-label={`Inspecting ${building.name}`}>
@@ -197,22 +232,74 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
                           </span>
                         )
                       ) : (
-                        <button
-                          type="button"
-                          className={`btn btn-xs btn-repair-action ${
-                            isCosmetic ? 'btn-outline' : 'btn-primary'
-                          }`}
-                          disabled={!canAfford}
-                          onClick={() => onApplyRepair(repair)}
-                        >
-                          {canAfford
-                            ? isCosmetic
-                              ? 'Add Decoration'
-                              : 'Apply Security Fix'
-                            : 'Need More Pts'}
-                        </button>
+                        isCosmetic ? (
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-repair-action btn-outline"
+                            disabled={!canAfford}
+                            onClick={() => onApplyRepair(repair)}
+                          >
+                            {canAfford ? 'Add Decoration' : 'Need More Pts'}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-repair-action btn-primary"
+                            disabled={!canAfford}
+                            onClick={() => beginWorkOrder(repair)}
+                          >
+                            {canAfford ? 'Open Workbench' : 'Need More Pts'}
+                          </button>
+                        )
                       )}
                     </div>
+                    {!purchased && !isCosmetic && workbenchId === repair.id && (
+                      <div className="repair-workbench" aria-label={`Configure ${repair.title}`}>
+                        <div className="workbench-heading">
+                          <span className="workbench-step">FIELD WORK ORDER</span>
+                          <strong>Investigate, configure, verify</strong>
+                          <p>Use the setting description and Attack Path evidence to choose a state and identify the rule your repair must close.</p>
+                        </div>
+                        {Object.entries(repair.changes).map(([key, target]) => {
+                          const meta = building.settingsMeta.find((item) => item.key === key);
+                          const currentValue = progress.settings[key];
+                          const options = [...new Set([currentValue, target])];
+                          return (
+                            <label className="workbench-field" key={key}>
+                              <span>{meta?.label ?? 'Security setting'}</span>
+                              <small>{meta?.description ?? 'Choose the safer configuration for this village.'}</small>
+                              <select
+                                value={draftValues[key] ?? ''}
+                                onChange={(event) => {
+                                  setDraftValues((current) => ({ ...current, [key]: event.target.value }));
+                                  setWorkbenchMessage(null);
+                                }}
+                              >
+                                <option value="">Choose a configuration…</option>
+                                {options.map((value) => (
+                                  <option key={String(value)} value={String(value)}>
+                                    {formatSettingValue(value)}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          );
+                        })}
+                        <label className="workbench-field">
+                          <span>Which simulated rule does this work order address?</span>
+                          <small>Trace the path from Kratos to the village asset and select the rule this repair should change.</small>
+                          <select value={draftRule} onChange={(event) => { setDraftRule(event.target.value); setWorkbenchMessage(null); }}>
+                            <option value="">Choose the rule…</option>
+                            {ruleChoices.map((rule) => <option key={rule} value={rule}>{rule}</option>)}
+                          </select>
+                        </label>
+                        {workbenchMessage && <p className="workbench-feedback" role="status">{workbenchMessage}</p>}
+                        <div className="workbench-actions">
+                          <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setWorkbenchId(null); setWorkbenchMessage(null); }}>Cancel</button>
+                          <button type="button" className="btn btn-sm btn-primary" onClick={() => submitWorkOrder(repair)}>Verify Work Order · {repair.cost} pts</button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -222,3 +309,4 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
     </section>
   );
 };
+

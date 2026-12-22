@@ -50,7 +50,7 @@ Given the same `settings` map (for example `{ pw_gate_default_pass: false }`), i
 - Labeled **in-game simulated evidence** (`simulatedEvidence[]`)
 - Exact failed or blocking check (`failedCheck` / `blockingCheck`)
 
-This lets students demonstrate causal cause-and-effect live: run a scenario → inspect the failed node → apply a real security repair (not a cosmetic upgrade) → retest → prove the defense stopped the exact same scenario.
+This lets students demonstrate causal cause-and-effect live: inspect a building → investigate the relevant rule → manually configure a work order → run the scenario → use the replay to inspect the result. A security repair requires both selecting a configuration and identifying the simulated rule it should close; cosmetic upgrades never change scenario outcomes.
 
 ## Multi-Step Finale (Defense-in-Depth)
 
@@ -68,3 +68,4 @@ All four layers must hold to stop Kratos's Grand Finale, teaching why real-world
 - Built strictly with static assets (CSS, SVG, procedural Phaser graphics, Web Audio synthesis).
 - No remote fonts, CDN scripts, telemetry, databases, or API endpoints.
 - Safe `localStorage` validation recovers gracefully from missing or corrupted save data.
+
