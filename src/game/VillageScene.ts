@@ -197,6 +197,43 @@ export class VillageScene extends Phaser.Scene {
     bg.lineStyle(10, isDark ? 0x0d1526 : 0x13203b, isDark ? 0.35 : 0.08);
     bg.strokeRect(5, 5, 990, 590);
 
+    // Layered kingdom silhouette: the seven maps keep their own props and
+    // palette, while these low-cost shapes give every location a shared storybook depth.
+    const terrain = this.add.graphics();
+    const ridge = isDark ? 0x111b2b : 0x667363;
+    const ridgeFar = isDark ? 0x182538 : 0x82907b;
+    terrain.fillStyle(ridgeFar, isDark ? 0.72 : 0.42);
+    terrain.fillPoints([
+      { x: 0, y: 176 }, { x: 92, y: 78 }, { x: 188, y: 162 }, { x: 292, y: 66 },
+      { x: 392, y: 164 }, { x: 510, y: 82 }, { x: 620, y: 166 }, { x: 746, y: 58 },
+      { x: 850, y: 157 }, { x: 944, y: 82 }, { x: 1000, y: 136 }, { x: 1000, y: 0 }, { x: 0, y: 0 },
+    ], true);
+    terrain.fillStyle(ridge, isDark ? 0.76 : 0.33);
+    terrain.fillPoints([
+      { x: 0, y: 233 }, { x: 110, y: 142 }, { x: 235, y: 214 }, { x: 350, y: 125 },
+      { x: 470, y: 224 }, { x: 606, y: 140 }, { x: 744, y: 220 }, { x: 876, y: 132 },
+      { x: 1000, y: 208 }, { x: 1000, y: 0 }, { x: 0, y: 0 },
+    ], true);
+    if (name === 'Webhaven') {
+      terrain.fillStyle(isDark ? 0x174455 : 0x70a8a6, isDark ? 0.5 : 0.45);
+      terrain.fillPoints([{ x: 0, y: 344 }, { x: 130, y: 314 }, { x: 240, y: 354 }, { x: 380, y: 322 }, { x: 505, y: 365 }, { x: 650, y: 329 }, { x: 820, y: 370 }, { x: 1000, y: 332 }, { x: 1000, y: 600 }, { x: 0, y: 600 }], true);
+    }
+    if (name === 'Signalwood' || name === 'Ironroot') {
+      for (let i = 0; i < 9; i++) {
+        const x = 24 + i * 119;
+        terrain.fillStyle(name === 'Ironroot' ? 0x4b4944 : (isDark ? 0x1e493e : 0x657747), isDark ? 0.3 : 0.25);
+        terrain.fillTriangle(x - 40, 282, x, 146 + (i % 3) * 18, x + 42, 282);
+        terrain.fillTriangle(x - 31, 235, x, 120 + (i % 2) * 24, x + 33, 235);
+      }
+    }
+    // A few broad fog banks soften the map edge without hiding interactive buildings.
+    if (isDark) {
+      terrain.fillStyle(0x9aabbb, 0.055);
+      terrain.fillEllipse(178, 245, 340, 92);
+      terrain.fillEllipse(776, 286, 400, 106);
+    }
+    this.worldLayer.add(terrain);
+
     // Draw roads
     const roadColor = isDark ? 0x3b495f : hexToNumber(palette.path);
     for (const seg of roads) {
@@ -275,6 +312,9 @@ export class VillageScene extends Phaser.Scene {
           halo.fillStyle(0xfde68a, 0.12);
           halo.fillCircle(prop.x, prop.y - 20, 22);
           this.worldLayer.add(halo);
+          if (!snapshot.reducedMotion) {
+            this.tweens.add({ targets: halo, alpha: { from: 0.7, to: 1 }, duration: 1900 + (prop.x % 700), yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          }
         }
       }
     }
