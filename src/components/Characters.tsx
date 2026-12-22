@@ -7,16 +7,14 @@ interface PortraitProps {
 }
 
 /**
- * Original WARSAIL character portrait: Kratos the Cyber-Trickster.
- * Plum hood, lavender lightning-chevron visor, floating geometric collar, key scepter.
- * Totally original comic cyber-villain—no God of War design elements.
+ * Original WARSAIL portrait: Kratos, a theatrical storm-forged warlord.
  */
 export const KratosPortrait: React.FC<PortraitProps> = ({
   size = 76,
   mood = 'smug',
   className,
 }) => {
-  const visorColor = mood === 'angry' ? '#FB7185' : '#DDD6FE';
+  const visorColor = mood === 'angry' ? '#FF877B' : '#C5A6FF';
   return (
     <svg
       width={size}
@@ -26,18 +24,17 @@ export const KratosPortrait: React.FC<PortraitProps> = ({
       className={className}
       aria-label="Kratos, the cyber-villain"
     >
-      <circle cx="48" cy="48" r="44" fill="#EDE9FE" stroke="#13203B" strokeWidth="4" />
-      {/* Cape shoulders */}
-      <path d="M16 82L30 48H66L80 82H16Z" fill="#4C1D95" stroke="#13203B" strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M32 54L48 76L64 54H32Z" fill="#6D28D9" stroke="#13203B" strokeWidth="3" strokeLinejoin="round" />
-      <polygon points="48,57 55,66 48,75 41,66" fill="#DDD6FE" />
-      {/* Hood */}
-      <path d="M22 50L48 12L74 50L64 58H32L22 50Z" fill="#5B21B6" stroke="#13203B" strokeWidth="3.5" strokeLinejoin="round" />
-      {/* Mask */}
-      <rect x="29" y="34" width="38" height="20" rx="9" fill="#13203B" />
-      {/* Crooked lightning visor */}
+      <circle cx="48" cy="48" r="44" fill="#292735" stroke="#92784C" strokeWidth="4" />
+      {/* Split mantle and forged breastplate */}
+      <path d="M16 82L28 48H68L80 82H16Z" fill="#38264F" stroke="#11131D" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M30 53L48 45L66 53L62 79H34L30 53Z" fill="#45414D" stroke="#11131D" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points="48,57 55,67 48,77 41,67" fill="#A57BE0" />
+      {/* Original angular warlord helm */}
+      <path d="M22 49L28 25L39 32L48 15L57 32L68 25L74 49L65 58H31L22 49Z" fill="#20202B" stroke="#11131D" strokeWidth="3.5" strokeLinejoin="round" />
+      <path d="M28 29L38 35L37 46L29 44Z M68 29L58 35L59 46L67 44Z" fill="#514B5B" />
+      {/* Storm slit */}
       <path
-        d={mood === 'angry' ? 'M35 42L44 47L52 47L61 42' : 'M35 44L44 40L50 48L61 42'}
+        d={mood === 'angry' ? 'M35 43L44 46L52 46L61 43' : 'M35 44L44 42L52 42L61 44'}
         stroke={visorColor}
         strokeWidth="4.5"
         strokeLinecap="round"
@@ -52,15 +49,15 @@ export const KratosPortrait: React.FC<PortraitProps> = ({
       ) : (
         <path d="M36 33L46 31" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
       )}
-      {/* Floating trickster key sparkle */}
-      <circle cx="76" cy="24" r="5" fill="#F59E0B" stroke="#13203B" strokeWidth="2.5" />
-      <path d="M76 29V40" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
+      {/* Small rune ring */}
+      <circle cx="77" cy="24" r="7" fill="#282132" stroke="#C5A6FF" strokeWidth="2.5" />
+      <path d="M73 24H81M77 20V28" stroke="#C5A6FF" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 };
 
 /**
- * Original WARSAIL guide portrait: Biwi the teal clockwork lantern-bird.
+ * Original WARSAIL guide portrait: Biwi, the mechanical owl companion.
  */
 export const BiwiPortrait: React.FC<PortraitProps> = ({
   size = 76,
@@ -76,22 +73,24 @@ export const BiwiPortrait: React.FC<PortraitProps> = ({
       className={className}
       aria-label="Biwi, your friendly guide"
     >
-      <circle cx="48" cy="48" r="44" fill="#CCFBF1" stroke="#13203B" strokeWidth="4" />
+      <circle cx="48" cy="48" r="44" fill="#15272B" stroke="#92784C" strokeWidth="4" />
       {/* Tiny wings */}
-      <path d="M18 54C16 40 24 36 30 44L28 62C22 62 19 59 18 54Z" fill="#0B7568" stroke="#13203B" strokeWidth="3.2" />
-      <path d="M78 54C80 40 72 36 66 44L68 62C74 62 77 59 78 54Z" fill="#0B7568" stroke="#13203B" strokeWidth="3.2" />
+      <path d="M18 54C16 40 24 36 30 44L28 62C22 62 19 59 18 54Z" fill="#14776F" stroke="#111B22" strokeWidth="3.2" />
+      <path d="M78 54C80 40 72 36 66 44L68 62C74 62 77 59 78 54Z" fill="#14776F" stroke="#111B22" strokeWidth="3.2" />
       {/* Round body */}
-      <ellipse cx="48" cy="52" rx="24" ry="26" fill="#0E9F8E" stroke="#13203B" strokeWidth="3.5" />
+      <ellipse cx="48" cy="52" rx="24" ry="26" fill="#14776F" stroke="#111B22" strokeWidth="3.5" />
       {/* Cream belly / face patch */}
       <ellipse cx="48" cy="56" rx="16" ry="18" fill="#FBF5E8" stroke="#13203B" strokeWidth="2.5" />
       {/* Amber lantern crest */}
       <path d="M48 16L55 27H41L48 16Z" fill="#F59E0B" stroke="#13203B" strokeWidth="3" strokeLinejoin="round" />
       <circle cx="48" cy="24" r="3" fill="#FEF3C7" />
       {/* Eyes */}
-      <circle cx="40" cy="47" r="5" fill="#13203B" />
-      <circle cx="56" cy="47" r="5" fill="#13203B" />
-      <circle cx="41.5" cy="45.5" r="2" fill="#FFFFFF" />
-      <circle cx="57.5" cy="45.5" r="2" fill="#FFFFFF" />
+      <circle cx="40" cy="47" r="7" fill="#38E6D1" opacity=".22" />
+      <circle cx="56" cy="47" r="7" fill="#38E6D1" opacity=".22" />
+      <circle cx="40" cy="47" r="4.5" fill="#38E6D1" />
+      <circle cx="56" cy="47" r="4.5" fill="#38E6D1" />
+      <circle cx="41" cy="46" r="1.4" fill="#FFFFFF" />
+      <circle cx="57" cy="46" r="1.4" fill="#FFFFFF" />
       {/* Beak */}
       <path d="M44 54L48 61L52 54H44Z" fill="#F59E0B" stroke="#13203B" strokeWidth="2.5" strokeLinejoin="round" />
       {/* Scarf */}
