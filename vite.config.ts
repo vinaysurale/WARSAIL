@@ -4,7 +4,10 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
+    // Keep the development server loopback-only; never expose it on a LAN by default.
+    host: '127.0.0.1',
     port: 5173,
+    strictPort: true,
     open: false,
   },
   build: {
