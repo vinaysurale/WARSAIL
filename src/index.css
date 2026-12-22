@@ -946,14 +946,24 @@ button:focus-visible {
 .workbench-heading strong { display: block; font-size: 0.94rem; margin: 3px 0; }
 .workbench-heading p { margin: 0; color: var(--ink-muted); font-size: 0.77rem; line-height: 1.45; }
 .workbench-step { color: var(--teal-text); font-size: 0.65rem; font-weight: 900; letter-spacing: 0.12em; }
+.workbench-task-rail { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: var(--ink-muted); font-size: 0.65rem; font-weight: 800; }
+.workbench-task-rail span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.workbench-task-rail b { color: var(--teal-text); }
+.workbench-task-rail i { display: block; flex: 1; min-width: 8px; height: 1px; background: var(--border-subtle); }
+.workbench-evidence { display: grid; gap: 6px; margin: 12px 0; padding: 11px; border: 1px solid var(--border-subtle); border-radius: 9px; background: var(--surface-elevated); }
+.workbench-evidence-label { color: var(--purple-text); font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em; }
+.workbench-evidence code { color: var(--ink); font: 700 0.76rem ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+.workbench-evidence p { margin: 0; color: var(--ink-muted); font-size: 0.72rem; line-height: 1.45; }
 .workbench-field { display: grid; gap: 5px; margin-top: 11px; }
 .workbench-field > span { color: var(--ink); font-weight: 800; font-size: 0.78rem; }
 .workbench-field small { color: var(--ink-muted); font-size: 0.72rem; line-height: 1.4; }
-.workbench-field select {
+.workbench-field select,
+.workbench-field input {
   width: 100%; min-height: 40px; padding: 8px 10px;
   border: 1.5px solid var(--border); border-radius: 8px;
   background: var(--surface-elevated); color: var(--ink); font: inherit; font-size: 0.8rem;
 }
+.workbench-field input::placeholder { color: var(--ink-soft); }
 .workbench-feedback {
   margin: 11px 0 0; padding: 9px 10px; border-radius: 8px;
   background: var(--amber-soft); color: var(--amber-text); font-size: 0.76rem; font-weight: 700;
@@ -1595,4 +1605,5 @@ button:focus-visible {
   .st-bar-hint { margin-left: 0; }
   .pipeline-chain { flex-wrap: wrap; }
 }
+
 
