@@ -48,7 +48,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {isDark ? <Moon size={18} /> : <Sun size={18} />}
               <span>
                 <strong>Appearance</strong>
-                <small>{isDark ? 'Moonlit Citadel (Dark)' : 'Daylight Atlas (Light)'}</small>
+                <small>{isDark ? 'Stormforge Night (Dark)' : 'Stormforge Dawn (Light)'}</small>
               </span>
             </span>
             <span className="st-pill">{isDark ? 'DARK' : 'LIGHT'}</span>
