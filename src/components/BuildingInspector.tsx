@@ -18,6 +18,13 @@ import type {
 } from '../types/game';
 import { formatSettingValue } from '../engine/scenarioEngine';
 
+function parseWorkOrderValue(value: string): boolean | string {
+  const normalized = value.trim().toLowerCase();
+  if (['enabled', 'true', 'yes', 'on'].includes(normalized)) return true;
+  if (['disabled', 'false', 'no', 'off'].includes(normalized)) return false;
+  return value.trim();
+}
+
 interface BuildingInspectorProps {
   building: VillageBuildingPlacement | null;
   progress: VillageProgress;
@@ -75,7 +82,7 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
     const matchingChecks = scenarios
       .flatMap((scenario) => scenario.checks)
       .filter((check) => Object.hasOwn(repair.changes, check.settingKey));
-    const settingConfigured = entries.every(([key, value]) => draftValues[key] === String(value));
+    const settingConfigured = entries.every(([key, value]) => parseWorkOrderValue(draftValues[key] ?? '') === value);
     const ruleConfigured = matchingChecks.length === 0 || matchingChecks.some((check) => draftRule === check.ruleLabel);
 
     if (!entries.length || entries.some(([key]) => !draftValues[key]) || !draftRule) {
@@ -256,43 +263,54 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
                     {!purchased && !isCosmetic && workbenchId === repair.id && (
                       <div className="repair-workbench" aria-label={`Configure ${repair.title}`}>
                         <div className="workbench-heading">
-                          <span className="workbench-step">FIELD WORK ORDER</span>
-                          <strong>Investigate, configure, verify</strong>
-                          <p>Use the setting description and Attack Path evidence to choose a state and identify the rule your repair must close.</p>
+                          <span className="workbench-step">FIELD WORK ORDER · 3 TASKS</span>
+                          <strong>Read evidence. Trace the rule. Configure defense.</strong>
+                          <div className="workbench-task-rail" aria-label="Work order steps">
+                            <span><b>01</b> Read evidence</span><i />
+                            <span><b>02</b> Trace rule</span><i />
+                            <span><b>03</b> Set value</span>
+                          </div>
                         </div>
-                        {Object.entries(repair.changes).map(([key, target]) => {
-                          const meta = building.settingsMeta.find((item) => item.key === key);
+                        {Object.entries(repair.changes).map(([key]) => {
                           const currentValue = progress.settings[key];
-                          const options = [...new Set([currentValue, target])];
+                          const matchingCheck = scenarios.flatMap((scenario) => scenario.checks).find((check) => check.settingKey === key);
+                          const owningScenario = scenarios.find((scenario) => scenario.checks.some((check) => check.settingKey === key));
                           return (
-                            <label className="workbench-field" key={key}>
-                              <span>{meta?.label ?? 'Security setting'}</span>
-                              <small>{meta?.description ?? 'Choose the safer configuration for this village.'}</small>
-                              <select
-                                value={draftValues[key] ?? ''}
-                                onChange={(event) => {
-                                  setDraftValues((current) => ({ ...current, [key]: event.target.value }));
-                                  setWorkbenchMessage(null);
-                                }}
-                              >
-                                <option value="">Choose a configuration…</option>
-                                {options.map((value) => (
-                                  <option key={String(value)} value={String(value)}>
-                                    {formatSettingValue(value)}
-                                  </option>
-                                ))}
-                              </select>
-                            </label>
+                            <div className="workbench-evidence" key={key}>
+                              <span className="workbench-evidence-label">SIMULATED CASE FILE · {owningScenario?.title ?? 'Village security review'}</span>
+                              <code>{matchingCheck?.evidenceLabel ?? key} = {formatSettingValue(currentValue)}</code>
+                              <p>{matchingCheck?.failReason ?? 'Review the setting and the attack path before choosing a repair.'}</p>
+                            </div>
                           );
                         })}
                         <label className="workbench-field">
-                          <span>Which simulated rule does this work order address?</span>
-                          <small>Trace the path from Kratos to the village asset and select the rule this repair should change.</small>
+                          <span>Task 2 · Which simulated rule does this work order address?</span>
+                          <small>Trace the path from Kratos to the village asset, then identify its gate.</small>
                           <select value={draftRule} onChange={(event) => { setDraftRule(event.target.value); setWorkbenchMessage(null); }}>
                             <option value="">Choose the rule…</option>
                             {ruleChoices.map((rule) => <option key={rule} value={rule}>{rule}</option>)}
                           </select>
                         </label>
+                        {Object.entries(repair.changes).map(([key]) => {
+                          const meta = building.settingsMeta.find((item) => item.key === key);
+                          return (
+                            <label className="workbench-field" key={`setting-${key}`}>
+                              <span>Task 3 · Enter the proposed state for “{meta?.label ?? 'Security setting'}”</span>
+                              <small>{meta?.description ?? 'Choose the safer configuration for this village.'} Type ENABLED or DISABLED; use the case file to decide.</small>
+                              <input
+                                type="text"
+                                autoComplete="off"
+                                spellCheck={false}
+                                placeholder="Type ENABLED or DISABLED"
+                                value={draftValues[key] ?? ''}
+                                onChange={(event) => {
+                                  setDraftValues((current) => ({ ...current, [key]: event.target.value }));
+                                  setWorkbenchMessage(null);
+                                }}
+                              />
+                            </label>
+                          );
+                        })}
                         {workbenchMessage && <p className="workbench-feedback" role="status">{workbenchMessage}</p>}
                         <div className="workbench-actions">
                           <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setWorkbenchId(null); setWorkbenchMessage(null); }}>Cancel</button>
@@ -309,4 +327,5 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
     </section>
   );
 };
+
 
