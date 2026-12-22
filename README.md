@@ -1,6 +1,6 @@
 # WARSAIL
 
-**WARSAIL: Stormforge — The Lost Cyber Kingdom** is a story-driven, 2D village-defense browser game and educational Computer Science project about ethical hacking and defensive cybersecurity.
+**WARSAIL — The Lost Cyber Kingdom** is an original village-strategy browser game and educational Computer Science project about ethical hacking and defensive cybersecurity. Its colorful hand-built settlement and resource loop use familiar strategy-game conventions with original characters, maps, and art.
 
 Protect seven fictional villages from **Kratos** (an original dramatic cyber-trickster villain) with help from **Biwi** (your friendly clockwork lantern-bird guide).
 
@@ -16,16 +16,17 @@ Protect seven fictional villages from **Kratos** (an original dramatic cyber-tri
   5. **Signalwood** — Firewalls, default-deny allowlists, and closing unused routes
   6. **Ironroot** — Background services, software updates, central logs, and alerts
   7. **Lastlight** — Multi-step defense-in-depth finale chaining four layers together
-- **Stormforge Visual World:** A handcrafted cyber-medieval identity with a forged-metal interface, midnight kingdom palette, original armored storm-warlord Kratos, mechanical owl Biwi, layered Phaser terrain, atmospheric fog, lantern light, and village-specific mountain, coast, forest, and industrial silhouettes.
+- **Kingdom Builder Visual World:** Colorful grassland settlements, raised stone roads, timber-and-stone panels, original armored storm-warlord Kratos, mechanical owl Biwi, and seven location-specific maps drawn with Phaser shapes and lightweight effects.
 - **Interactive 2D Phaser 3 World:** Seven original top-down village maps with all 7 selectable building roles (**Login Gate**, **Firewall Tower**, **Web Shop**, **Permission Workshop**, **Service Factory**, **Update Forge**, and **Watchtower**), animated villagers, storm effects, attack beams, and celebratory confetti.
 - **Signature CS Showcase — Attack Path & Replay Panel:** Visualizes the exact rule chain (e.g., `Account setting → Login Gate → Village Square`), animates every step, displays **in-game simulated evidence**, supports manual **Replay Timeline**, shows which repair changed the result, and teaches a plain-language lesson.
 - **Deterministic Scenario Engine:** Pure TypeScript rule evaluator with zero randomness—identical village states always produce identical outcomes.
 - **Real Repairs vs Cosmetic Upgrades:** Cosmetic decorations cheer up villagers and can be reclaimed, while only real security repairs alter scenario outcomes.
-- **Manual Security Workbench:** Security repairs are not one-tap purchases. Players inspect the setting, choose a configuration, trace the relevant simulated rule, and submit a work order. Incorrect choices are rejected with guidance; correct choices consume resources and change the deterministic scenario result.
-- **Stormforge Themes:** Switch between warm **Stormforge Dawn** and moody **Stormforge Night**. The Phaser village lighting follows the selected theme, and the preference is saved locally.
+- **Manual Security Workbench:** Players inspect simulated evidence, type the rule they traced, enter a configuration value, write a fictional `warsailctl` command, and explain the fix. Incorrect work orders fail verification with guidance; only a correct submission changes the deterministic scenario.
+- **Kingdom Themes:** Switch between bright **Kingdom in Daylight** and moody **Kingdom at Dusk**. The Phaser map follows the selected theme, and the preference is saved locally.
 - **3-Stage Biwi Hint System:** Broad clue → relevant building/setting → clear exact fix.
 - **Original Character Art & Audio:** Hand-crafted SVG portraits, Phaser procedural graphics, and subtle built-in Web Audio chimes (with mute toggle and reduced-motion option). Zero remote assets or APIs.
 - **Local Persistence:** Saves village progress, unlocks, repairs, badges, settings, and campaign completion strictly in browser `localStorage`, with safe corruption recovery and confirmation-gated **Reset Demo**.
+- **Deployment Hardening:** Static hosting sets a restrictive Content Security Policy, denies framing, disables unused browser permissions, and applies referrer and MIME-sniffing protections.
 - **Educational Docs Built In:** Dedicated **How This Simulation Works** page explaining the data model, deterministic evaluation, and safety boundaries.
 
 ## Technology Stack
