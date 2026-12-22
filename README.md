@@ -20,7 +20,7 @@ Protect seven fictional villages from **Kratos** (an original dramatic cyber-tri
 - **Signature CS Showcase — Attack Path & Replay Panel:** Visualizes the exact rule chain (e.g., `Account setting → Login Gate → Village Square`), animates every step, displays **in-game simulated evidence**, supports manual **Replay Timeline**, shows which repair changed the result, and teaches a plain-language lesson.
 - **Deterministic Scenario Engine:** Pure TypeScript rule evaluator with zero randomness—identical village states always produce identical outcomes.
 - **Real Repairs vs Cosmetic Upgrades:** Cosmetic decorations cheer up villagers and can be reclaimed, while only real security repairs alter scenario outcomes.
-- **Manual Security Workbench:** Security repairs are not one-tap purchases. Players inspect the setting, choose a configuration, trace the relevant simulated rule, and submit a work order. Incorrect choices are rejected with guidance; correct choices consume resources and change the deterministic scenario result.
+- **Manual Security Workbench:** Security repairs are not one-tap purchases. Players read a simulated case file, trace the relevant rule, type the proposed setting, and submit a work order. Incorrect reasoning is rejected with guidance; correct work consumes resources and changes the deterministic scenario result.
 - **Lantern Atlas Themes:** Switch between warm **Daylight Atlas** and moody **Moonlit Citadel** themes. The Phaser village lighting follows the selected theme, and the preference is saved locally.
 - **3-Stage Biwi Hint System:** Broad clue → relevant building/setting → clear exact fix.
 - **Original Character Art & Audio:** Hand-crafted SVG portraits, Phaser procedural graphics, and subtle built-in Web Audio chimes (with mute toggle and reduced-motion option). Zero remote assets or APIs.
@@ -102,4 +102,5 @@ src/
 
 - [Architecture Explanation](docs/ARCHITECTURE.md)
 - [Live Demo Walkthrough Script](docs/DEMO_SCRIPT.md)
+
 
