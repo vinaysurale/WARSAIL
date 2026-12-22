@@ -18,13 +18,6 @@ import type {
 } from '../types/game';
 import { formatSettingValue } from '../engine/scenarioEngine';
 
-function parseWorkOrderValue(value: string): boolean | string {
-  const normalized = value.trim().toLowerCase();
-  if (['enabled', 'true', 'yes', 'on'].includes(normalized)) return true;
-  if (['disabled', 'false', 'no', 'off'].includes(normalized)) return false;
-  return value.trim();
-}
-
 interface BuildingInspectorProps {
   building: VillageBuildingPlacement | null;
   progress: VillageProgress;
@@ -45,6 +38,8 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
   const [workbenchId, setWorkbenchId] = useState<string | null>(null);
   const [draftValues, setDraftValues] = useState<Record<string, string>>({});
   const [draftRule, setDraftRule] = useState<string>('');
+  const [draftCommand, setDraftCommand] = useState('');
+  const [draftReason, setDraftReason] = useState('');
   const [workbenchMessage, setWorkbenchMessage] = useState<string | null>(null);
 
   if (!building) {
@@ -68,12 +63,13 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
       s.targetBuildingId === building.id ||
       s.checks.some((c) => c.buildingId === building.id)
   );
-  const ruleChoices = [...new Set(scenarios.flatMap((scenario) => scenario.checks.map((check) => check.ruleLabel)))];
 
   const beginWorkOrder = (repair: RepairOption) => {
     setWorkbenchId(repair.id);
     setDraftValues({});
     setDraftRule('');
+    setDraftCommand('');
+    setDraftReason('');
     setWorkbenchMessage(Object.keys(repair.changes).length ? null : 'This work order has no configurable security rule.');
   };
 
@@ -82,15 +78,26 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
     const matchingChecks = scenarios
       .flatMap((scenario) => scenario.checks)
       .filter((check) => Object.hasOwn(repair.changes, check.settingKey));
-    const settingConfigured = entries.every(([key, value]) => parseWorkOrderValue(draftValues[key] ?? '') === value);
-    const ruleConfigured = matchingChecks.length === 0 || matchingChecks.some((check) => draftRule === check.ruleLabel);
+    const clean = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const settingConfigured = entries.every(([key, value]) => {
+      const answer = clean(draftValues[key] ?? '');
+      if (typeof value === 'boolean') return answer === (value ? 'enabled' : 'disabled') || answer === String(value);
+      return answer === clean(String(value));
+    });
+    const ruleConfigured = matchingChecks.length === 0 || matchingChecks.some((check) => {
+      const routeLabel = scenarios.flatMap((scenario) => scenario.attackPath).find((node) => node.id === check.nodeId)?.label;
+      return clean(draftRule) === clean(check.ruleLabel) || (routeLabel ? clean(draftRule) === clean(routeLabel) : false);
+    });
+    const expectedCommand = entries.map(([key, value]) => `warsailctl config set ${key} ${typeof value === 'boolean' ? (value ? 'enabled' : 'disabled') : String(value)}`).join('\n');
+    const commandConfigured = clean(draftCommand) === clean(expectedCommand);
+    const reasonHasDetail = draftReason.trim().split(/\s+/).filter(Boolean).length >= 5;
 
-    if (!entries.length || entries.some(([key]) => !draftValues[key]) || !draftRule) {
-      setWorkbenchMessage('Complete both investigation steps before submitting the work order.');
+    if (!entries.length || entries.some(([key]) => !draftValues[key]?.trim()) || !draftRule.trim() || !draftCommand.trim() || !draftReason.trim()) {
+      setWorkbenchMessage('Finish each task: identify the rule, enter a setting, write the command, and explain your reasoning.');
       return;
     }
-    if (!settingConfigured || !ruleConfigured) {
-      setWorkbenchMessage('That configuration does not close this route yet. Recheck the setting and attack path, then revise your work order.');
+    if (!ruleConfigured || !settingConfigured || !commandConfigured || !reasonHasDetail) {
+      setWorkbenchMessage(!ruleConfigured ? 'That rule does not match the evidence path. Trace the setting check again.' : !settingConfigured ? 'That setting would leave the weakness open. Recheck the evidence before changing it.' : !commandConfigured ? 'The simulated command does not match your proposed setting. Check its key and value.' : 'Add at least five words explaining why your change closes this route.');
       return;
     }
 
@@ -263,46 +270,22 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
                     {!purchased && !isCosmetic && workbenchId === repair.id && (
                       <div className="repair-workbench" aria-label={`Configure ${repair.title}`}>
                         <div className="workbench-heading">
-                          <span className="workbench-step">FIELD WORK ORDER · 3 TASKS</span>
-                          <strong>Read evidence. Trace the rule. Configure defense.</strong>
-                          <div className="workbench-task-rail" aria-label="Work order steps">
-                            <span><b>01</b> Read evidence</span><i />
-                            <span><b>02</b> Trace rule</span><i />
-                            <span><b>03</b> Set value</span>
-                          </div>
+                          <span className="workbench-step">FIELD ENGINEER · LIVE CONFIGURATION</span>
+                          <strong>Read the evidence. Make the change. Prove it.</strong>
+                          <p>This is a fictional lab. Nothing is sent to a real machine. The village only updates after your written work order passes verification.</p>
                         </div>
-                        {Object.entries(repair.changes).map(([key]) => {
-                          const currentValue = progress.settings[key];
-                          const matchingCheck = scenarios.flatMap((scenario) => scenario.checks).find((check) => check.settingKey === key);
-                          const owningScenario = scenarios.find((scenario) => scenario.checks.some((check) => check.settingKey === key));
-                          return (
-                            <div className="workbench-evidence" key={key}>
-                              <span className="workbench-evidence-label">SIMULATED CASE FILE · {owningScenario?.title ?? 'Village security review'}</span>
-                              <code>{matchingCheck?.evidenceLabel ?? key} = {formatSettingValue(currentValue)}</code>
-                              <p>{matchingCheck?.failReason ?? 'Review the setting and the attack path before choosing a repair.'}</p>
-                            </div>
-                          );
-                        })}
-                        <label className="workbench-field">
-                          <span>Task 2 · Which simulated rule does this work order address?</span>
-                          <small>Trace the path from Kratos to the village asset, then identify its gate.</small>
-                          <select value={draftRule} onChange={(event) => { setDraftRule(event.target.value); setWorkbenchMessage(null); }}>
-                            <option value="">Choose the rule…</option>
-                            {ruleChoices.map((rule) => <option key={rule} value={rule}>{rule}</option>)}
-                          </select>
-                        </label>
-                        {Object.entries(repair.changes).map(([key]) => {
+                        {Object.keys(repair.changes).map((key) => {
                           const meta = building.settingsMeta.find((item) => item.key === key);
                           return (
-                            <label className="workbench-field" key={`setting-${key}`}>
-                              <span>Task 3 · Enter the proposed state for “{meta?.label ?? 'Security setting'}”</span>
-                              <small>{meta?.description ?? 'Choose the safer configuration for this village.'} Type ENABLED or DISABLED; use the case file to decide.</small>
+                            <label className="workbench-field" key={key}>
+                              <span>Task 2 · Set {meta?.label ?? 'the security setting'}</span>
+                              <small>{meta?.description ?? 'Choose the safer configuration for this village.'}</small>
                               <input
                                 type="text"
+                                value={draftValues[key] ?? ''}
                                 autoComplete="off"
                                 spellCheck={false}
                                 placeholder="Type ENABLED or DISABLED"
-                                value={draftValues[key] ?? ''}
                                 onChange={(event) => {
                                   setDraftValues((current) => ({ ...current, [key]: event.target.value }));
                                   setWorkbenchMessage(null);
@@ -311,6 +294,21 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
                             </label>
                           );
                         })}
+                        <label className="workbench-field">
+                          <span>Task 1 · Name the rule this evidence points to</span>
+                          <small>Read the attack path and type the rule label exactly as it appears there.</small>
+                          <input type="text" autoComplete="off" spellCheck={false} placeholder="Type the rule label" value={draftRule} onChange={(event) => { setDraftRule(event.target.value); setWorkbenchMessage(null); }} />
+                        </label>
+                        <label className="workbench-field">
+                          <span>Task 3 · Write the simulated config command</span>
+                          <small>Use: warsailctl config set &lt;setting-key&gt; &lt;value&gt;. This command only runs in the game simulation.</small>
+                          <input type="text" autoComplete="off" spellCheck={false} placeholder="warsailctl config set …" value={draftCommand} onChange={(event) => { setDraftCommand(event.target.value); setWorkbenchMessage(null); }} />
+                        </label>
+                        <label className="workbench-field">
+                          <span>Task 4 · Explain why this closes the route</span>
+                          <small>Use the evidence. Write at least five words in your own words.</small>
+                          <textarea rows={3} value={draftReason} placeholder="The attacker cannot … because …" onChange={(event) => { setDraftReason(event.target.value); setWorkbenchMessage(null); }} />
+                        </label>
                         {workbenchMessage && <p className="workbench-feedback" role="status">{workbenchMessage}</p>}
                         <div className="workbench-actions">
                           <button type="button" className="btn btn-sm btn-ghost" onClick={() => { setWorkbenchId(null); setWorkbenchMessage(null); }}>Cancel</button>
@@ -327,5 +325,4 @@ export const BuildingInspector: React.FC<BuildingInspectorProps> = ({
     </section>
   );
 };
-
 
