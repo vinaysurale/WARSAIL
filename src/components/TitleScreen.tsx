@@ -101,12 +101,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             </div>
 
             <div className="title-logo-block">
-              <div className="title-kicker">STORMFORGE · THE LOST CYBER KINGDOM</div>
+              <div className="title-kicker">THE LOST CYBER KINGDOM · DEFEND YOUR VILLAGE</div>
               <h1 className="warsail-wordmark">WARSAIL</h1>
               <p className="title-subtitle">
-                Inspect seven fictional villages, repair real security rules, outsmart{' '}
-                <strong className="text-purple">Kratos</strong>, and watch every deterministic
-                defense unfold in the Attack Path &amp; Replay showcase.
+                Build a stronger village, investigate Kratos’s simulated attack, and enter the
+                defenses yourself. Every work order asks you to trace evidence, configure a rule,
+                write the command, and explain your fix.
               </p>
             </div>
 
