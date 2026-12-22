@@ -343,57 +343,27 @@ export function drawVillager(
 }
 
 /**
- * Original WARSAIL cyber-villain: Kratos the purple-cloaked Packet Trickster.
- * Features a faceted plum hood, glowing lavender lightning-chevron visor,
- * cape tabs, and the "Scepter of Shortcuts" (zero God of War elements).
+ * Original WARSAIL villain: Kratos, a theatrical storm-forged warlord.
  */
 export function drawKratosFigure(g: Phaser.GameObjects.Graphics, angry: boolean): void {
-  const navy = 0x13203b;
-  const violet = 0x6d28d9;
-  const plum = 0x4c1d95;
-  const glow = angry ? 0xfb7185 : 0xc4b5fd;
-
-  // Dramatic floating shadow
-  g.fillStyle(navy, 0.28);
-  g.fillEllipse(0, 38, 56, 18);
-
-  // Cape wings
-  g.fillStyle(plum, 1);
-  g.lineStyle(3.5, navy, 1);
-  g.fillTriangle(-40, 26, -10, -24, 0, 24);
-  g.strokeTriangle(-40, 26, -10, -24, 0, 24);
-  g.fillTriangle(40, 26, 10, -24, 0, 24);
-  g.strokeTriangle(40, 26, 10, -24, 0, 24);
-
-  // Torso cloak
-  g.fillStyle(violet, 1);
-  g.fillRoundedRect(-20, -20, 40, 48, 12);
-  g.strokeRoundedRect(-20, -20, 40, 48, 12);
-
-  // Neon trim diamond
-  g.fillStyle(0xddd6fe, 1);
-  g.fillTriangle(0, -8, 10, 4, 0, 16);
-  g.fillTriangle(0, -8, -10, 4, 0, 16);
-
-  // Pointed cyber-hood
-  g.fillStyle(plum, 1);
-  g.fillTriangle(-24, -18, 0, -56, 24, -18);
-  g.strokeTriangle(-24, -18, 0, -56, 24, -18);
-
-  // Visor mask
-  g.fillStyle(navy, 1);
-  g.fillRoundedRect(-18, -32, 36, 18, 8);
-  // Glowing crooked visor chevron
-  g.lineStyle(4, glow, 1);
-  g.lineBetween(-12, -23, -3, -26);
-  g.lineBetween(-3, -26, 3, -20);
-  g.lineBetween(3, -20, 12, -24);
-
-  // Key-shaped Trickster Scepter
-  g.lineStyle(5, 0xf59e0b, 1);
-  g.lineBetween(28, 28, 34, -36);
-  g.fillStyle(glow, 1);
-  g.lineStyle(3, navy, 1);
-  g.fillCircle(35, -42, 10);
-  g.strokeCircle(35, -42, 10);
+  const ink = 0x11131d;
+  const armor = 0x292735;
+  const violet = 0x7552ad;
+  const glow = angry ? 0xff877b : 0xc5a6ff;
+  g.fillStyle(ink, 0.35); g.fillEllipse(0, 38, 70, 20);
+  // Split storm mantle and squared, forged breastplate
+  g.fillStyle(0x38264f, 1); g.lineStyle(3.5, ink, 1);
+  g.fillTriangle(-42, 30, -22, -17, -2, 26); g.strokeTriangle(-42, 30, -22, -17, -2, 26);
+  g.fillTriangle(42, 30, 22, -17, 2, 26); g.strokeTriangle(42, 30, 22, -17, 2, 26);
+  g.fillStyle(armor, 1); g.fillRoundedRect(-23, -18, 46, 49, 8); g.strokeRoundedRect(-23, -18, 46, 49, 8);
+  g.fillStyle(0x494452, 1); g.fillTriangle(-24, -14, 0, -28, 24, -14); g.strokeTriangle(-24, -14, 0, -28, 24, -14);
+  g.fillStyle(violet, 1); g.fillTriangle(0, -7, 10, 8, 0, 21); g.fillTriangle(0, -7, -10, 8, 0, 21);
+  // Helm with angular brow and a narrow violet storm slit
+  g.fillStyle(0x20202b, 1); g.fillRoundedRect(-22, -43, 44, 32, 8); g.strokeRoundedRect(-22, -43, 44, 32, 8);
+  g.fillStyle(0x494452, 1); g.fillTriangle(-25, -39, -11, -55, -9, -34); g.fillTriangle(25, -39, 11, -55, 9, -34);
+  g.fillStyle(ink, 1); g.fillRoundedRect(-18, -31, 36, 11, 4);
+  g.lineStyle(4, glow, 1); g.lineBetween(-12, -25, 12, -25);
+  // Uneven storm mantle and a rune ring replaces a familiar weapon silhouette
+  g.lineStyle(5, 0x8f79bd, 1); g.lineBetween(28, 28, 34, -13);
+  g.lineStyle(3, glow, 1); g.strokeCircle(34, -21, 10); g.lineBetween(28, -21, 40, -21); g.lineBetween(34, -27, 34, -15);
 }
