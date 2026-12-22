@@ -179,58 +179,58 @@ export class VillageScene extends Phaser.Scene {
     const { palette, roads, props, name, order } = snapshot.village;
     const isDark = snapshot.theme === 'dark';
 
-    // Ground backdrop with soft checkerboard patches for tactile toy-map feel
+    // Bright strategy-game ground: layered grass, quiet texture, and clear roads.
     const bg = this.add.graphics();
-    bg.fillStyle(isDark ? 0x1a2639 : hexToNumber(palette.ground), 1);
+    const grass = isDark ? 0x35533c : 0x79bd58;
+    const grassLight = isDark ? 0x456745 : 0x91ce68;
+    bg.fillStyle(grass, 1);
     bg.fillRect(0, 0, 1000, 600);
-
-    bg.fillStyle(isDark ? 0x223249 : hexToNumber(palette.groundAlt), isDark ? 0.72 : 0.7);
-    for (let row = 0; row < 6; row++) {
-      for (let col = 0; col < 10; col++) {
-        if ((row + col) % 2 === 0) {
-          bg.fillRoundedRect(col * 100 + 8, row * 100 + 8, 84, 84, 24);
-        }
-      }
+    // Hand-painted irregular turf patches replace the old visible checkerboard.
+    for (let i = 0; i < 104; i++) {
+      const x = (i * 137 + 29) % 1000;
+      const y = (i * 83 + 37) % 600;
+      const w = 20 + (i * 17) % 54;
+      const h = 11 + (i * 11) % 23;
+      bg.fillStyle(i % 3 === 0 ? grassLight : 0x477b48, i % 3 === 0 ? 0.22 : 0.12);
+      bg.fillEllipse(x, y, w, h);
     }
+    bg.lineStyle(14, isDark ? 0x493c2d : 0x76502d, 0.96);
+    bg.strokeRoundedRect(7, 7, 986, 586, 19);
+    bg.lineStyle(3, isDark ? 0xb39658 : 0xe6cc83, 0.92);
+    bg.strokeRoundedRect(17, 17, 966, 566, 12);
 
-    // Subtle map border vignette
-    bg.lineStyle(10, isDark ? 0x0d1526 : 0x13203b, isDark ? 0.35 : 0.08);
-    bg.strokeRect(5, 5, 990, 590);
-
-    // Layered kingdom silhouette: the seven maps keep their own props and
-    // palette, while these low-cost shapes give every location a shared storybook depth.
+    // Every realm gets a distinct piece of terrain beyond its props and palette.
     const terrain = this.add.graphics();
-    const ridge = isDark ? 0x111b2b : 0x667363;
-    const ridgeFar = isDark ? 0x182538 : 0x82907b;
-    terrain.fillStyle(ridgeFar, isDark ? 0.72 : 0.42);
-    terrain.fillPoints([
-      { x: 0, y: 176 }, { x: 92, y: 78 }, { x: 188, y: 162 }, { x: 292, y: 66 },
-      { x: 392, y: 164 }, { x: 510, y: 82 }, { x: 620, y: 166 }, { x: 746, y: 58 },
-      { x: 850, y: 157 }, { x: 944, y: 82 }, { x: 1000, y: 136 }, { x: 1000, y: 0 }, { x: 0, y: 0 },
-    ], true);
-    terrain.fillStyle(ridge, isDark ? 0.76 : 0.33);
-    terrain.fillPoints([
-      { x: 0, y: 233 }, { x: 110, y: 142 }, { x: 235, y: 214 }, { x: 350, y: 125 },
-      { x: 470, y: 224 }, { x: 606, y: 140 }, { x: 744, y: 220 }, { x: 876, y: 132 },
-      { x: 1000, y: 208 }, { x: 1000, y: 0 }, { x: 0, y: 0 },
-    ], true);
     if (name === 'Webhaven') {
-      terrain.fillStyle(isDark ? 0x174455 : 0x70a8a6, isDark ? 0.5 : 0.45);
-      terrain.fillPoints([{ x: 0, y: 344 }, { x: 130, y: 314 }, { x: 240, y: 354 }, { x: 380, y: 322 }, { x: 505, y: 365 }, { x: 650, y: 329 }, { x: 820, y: 370 }, { x: 1000, y: 332 }, { x: 1000, y: 600 }, { x: 0, y: 600 }], true);
+      terrain.fillStyle(isDark ? 0x246a74 : 0x42adbf, 0.78);
+      terrain.fillPoints([{ x: 0, y: 410 }, { x: 180, y: 370 }, { x: 340, y: 405 }, { x: 520, y: 368 }, { x: 700, y: 408 }, { x: 850, y: 370 }, { x: 1000, y: 402 }, { x: 1000, y: 600 }, { x: 0, y: 600 }], true);
+      terrain.lineStyle(4, 0xd8e9c0, 0.48);
+      for (let x = 45; x < 980; x += 112) terrain.lineBetween(x, 455 + (x % 3) * 18, x + 65, 452 + (x % 2) * 19);
+    } else if (name === 'Gatefall') {
+      terrain.fillStyle(isDark ? 0x65747b : 0x9aabb0, 0.62);
+      terrain.fillTriangle(0, 252, 120, 42, 250, 252); terrain.fillTriangle(735, 248, 866, 30, 1000, 250);
+      terrain.fillStyle(isDark ? 0xaab5aa : 0xe3dfcf, 0.55);
+      terrain.fillTriangle(82, 108, 120, 42, 158, 108); terrain.fillTriangle(826, 97, 866, 30, 906, 97);
+    } else if (name === 'Keyrock' || name === 'Lastlight') {
+      terrain.fillStyle(isDark ? 0x7c7566 : 0xcab783, 0.32);
+      terrain.fillRoundedRect(70, 84, 860, 430, 24);
+      terrain.lineStyle(3, isDark ? 0xd6c696 : 0x765b35, 0.32);
+      terrain.strokeRoundedRect(70, 84, 860, 430, 24);
+      for (let x = 105; x < 900; x += 116) terrain.lineBetween(x, 100, x, 498);
+      for (let y = 130; y < 480; y += 96) terrain.lineBetween(88, y, 912, y);
+    } else if (name === 'Ironroot') {
+      terrain.fillStyle(isDark ? 0x73513b : 0xa87849, 0.43);
+      terrain.fillEllipse(500, 295, 780, 390);
+      terrain.fillStyle(isDark ? 0x45504a : 0x758050, 0.46);
+      for (let x = 95; x < 950; x += 142) terrain.fillEllipse(x, 108 + (x % 4) * 16, 84, 54);
     }
-    if (name === 'Signalwood' || name === 'Ironroot') {
+    if (name === 'Signalwood') {
       for (let i = 0; i < 9; i++) {
         const x = 24 + i * 119;
-        terrain.fillStyle(name === 'Ironroot' ? 0x4b4944 : (isDark ? 0x1e493e : 0x657747), isDark ? 0.3 : 0.25);
-        terrain.fillTriangle(x - 40, 282, x, 146 + (i % 3) * 18, x + 42, 282);
-        terrain.fillTriangle(x - 31, 235, x, 120 + (i % 2) * 24, x + 33, 235);
+        terrain.fillStyle(isDark ? 0x1e493e : 0x477c48, 0.44);
+        terrain.fillTriangle(x - 40, 290, x, 146 + (i % 3) * 18, x + 42, 290);
+        terrain.fillTriangle(x - 31, 238, x, 120 + (i % 2) * 24, x + 33, 238);
       }
-    }
-    // A few broad fog banks soften the map edge without hiding interactive buildings.
-    if (isDark) {
-      terrain.fillStyle(0x9aabbb, 0.055);
-      terrain.fillEllipse(178, 245, 340, 92);
-      terrain.fillEllipse(776, 286, 400, 106);
     }
     this.worldLayer.add(terrain);
 
@@ -327,7 +327,7 @@ export class VillageScene extends Phaser.Scene {
   private renderBuildings(snapshot: VillageSceneSnapshot) {
     this.buildingLayer.removeAll(true);
 
-    for (const b of snapshot.buildings) {
+    for (const b of [...snapshot.buildings].sort((a, b) => a.y - b.y)) {
       const isSelected = snapshot.selectedBuildingId === b.id;
       const container = this.add.container(b.x, b.y);
 
