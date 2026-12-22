@@ -216,9 +216,9 @@ export const AttackPathPanel: React.FC<AttackPathPanelProps> = ({
         <div className="ap-empty">
           <Info size={18} />
           <span>
-            Inspect the village, apply any repairs you choose, then press{' '}
-            <strong>Ready for Attack</strong> when you want Kratos to run this simulated scenario.
-            No attack ever starts automatically.
+            Investigate the map, complete the field work orders, and trace the route. Press{' '}
+            <strong>Ready for Attack</strong> only when you want Kratos to run this simulated test.
+            The attack never starts automatically.
           </span>
         </div>
       ) : (
