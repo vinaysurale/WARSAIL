@@ -50,7 +50,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       <div className="title-top-bar">
         <div className="brand-pill">
           <ShieldCheck size={16} />
-          <span>Safe Ethical Cybersecurity Simulation</span>
+          <span>The Lost Cyber Kingdom · Safe Defense Campaign</span>
         </div>
         <div className="title-top-actions">
           <button
@@ -101,7 +101,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             </div>
 
             <div className="title-logo-block">
-              <div className="title-kicker">2D Village-Defense Campaign</div>
+              <div className="title-kicker">STORMFORGE · THE LOST CYBER KINGDOM</div>
               <h1 className="warsail-wordmark">WARSAIL</h1>
               <p className="title-subtitle">
                 Inspect seven fictional villages, repair real security rules, outsmart{' '}
