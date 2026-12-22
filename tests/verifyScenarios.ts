@@ -155,6 +155,21 @@ const badLoad = loadSaveState(VILLAGES);
 assert.equal(badLoad.recoveredFromError, true);
 assert.equal(badLoad.save.currentVillageId, 'patchwork');
 
+// Browser saves are user-editable data: forged flags must not skip campaign checks.
+const forgedSave = createFreshSave(VILLAGES);
+forgedSave.currentVillageId = VILLAGES[VILLAGES.length - 1].id;
+forgedSave.unlockedVillageIds = VILLAGES.map((village) => village.id);
+for (const village of VILLAGES) forgedSave.villages[village.id].secured = true;
+forgedSave.campaignCompleted = true;
+forgedSave.villages.patchwork.settings.pw_gate_default_pass = 'true';
+memStore.set(SAVE_STORAGE_KEY, JSON.stringify(forgedSave));
+const clampedLoad = loadSaveState(VILLAGES);
+assert.deepEqual(clampedLoad.save.unlockedVillageIds, ['patchwork']);
+assert.equal(clampedLoad.save.currentVillageId, 'patchwork');
+assert.equal(clampedLoad.save.campaignCompleted, false);
+assert.equal(clampedLoad.save.villages.patchwork.secured, false);
+assert.equal(clampedLoad.save.villages.patchwork.settings.pw_gate_default_pass, false);
+
 const fullSave = createFreshSave(VILLAGES);
 fullSave.settings.theme = 'dark';
 for (const village of VILLAGES) {
@@ -175,6 +190,7 @@ for (const village of VILLAGES) {
     const res = evaluateScenario(village, sc, vp);
     assert.equal(res.outcome, 'blocked', `${village.name}/${sc.id} must block`);
     vp.stoppedScenarioIds.push(sc.id);
+    vp.lastResultByScenario[sc.id] = res;
   }
   vp.secured = true;
   const next = getNextVillageId(village.id);
@@ -189,5 +205,5 @@ assert.equal(reloaded.save.settings.theme, 'dark');
 assert.equal(reloaded.save.campaignCompleted, true);
 assert.equal(reloaded.save.unlockedVillageIds.length, 7);
 
-console.log('  ✓ Save recovery, dark/light theme persistence & sequential 7-village unlock chain');
+console.log('  ✓ Save recovery, tamper-resistant unlocks, theme persistence & sequential 7-village unlock chain');
 console.log('\nAll WARSAIL scenario & persistence checks PASSED!');
